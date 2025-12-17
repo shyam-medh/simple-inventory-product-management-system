@@ -1,0 +1,31 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+    <h2>All Products ({{ products.count }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td><a href="{% url 'product_detail' pk=product.pk %}">{{ product.name }}</a></td>
+                    <td>{{ product.category|default:"—" }}</td>
+                    <td>{{ product.quantity }}</td>
+                    <td>${{ product.price }}</td>
+                    <td>
+                        <a href="{% url 'product_update' pk=product.pk %}">Edit</a>
+                        <a href="{% url 'product_delete' pk=product.pk %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">No products yet. <a href="{% url 'product_create' %}">Add the first one</a></td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -131,13 +131,3 @@ python manage.py runserver
 
 - User authentication
 - UI improvements 
-
----
-
-## 📌 Conclusion
-
-This project is perfect for learning **Django fundamentals** and serves as a strong foundation for more advanced applications.
-
-Happy Coding! 🚀  
-
-**Created as a first Django project – December 2025**
